@@ -129,11 +129,11 @@ def fix_serial(s: str) -> Optional[str]:
 def serials_from_text(text: str) -> List[str]:
     seen = set()
     out = []
-    compact = re.sub(r"[^A-Z0-9]", "", text.upper())
 
-    for i in range(len(compact) - 7):
-        candidate = compact[i:i+8]
-        fixed = fix_serial(candidate)
+    tokens = re.findall(r"[A-Z0-9]{8,10}", text.upper())
+
+    for token in tokens:
+        fixed = fix_serial(token)
         if fixed and fixed not in seen:
             seen.add(fixed)
             out.append(fixed)
